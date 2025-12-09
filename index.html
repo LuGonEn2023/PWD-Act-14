@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Generador de Código QR</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+</head>
+
+<body>
+    <button class="mode-toggle">🌙</button>
+
+    <h1>Generador de Código QR</h1>
+    <p>Ingresá un link de tu preferencia y generá el código QR.</p>
+    <div class="box">
+        <input type="text" id="link" placeholder="Pegá acá tu link (GitHub, Netlify, Vercel, PDF, etc...)">
+        <div class="row">
+            <select id="color">
+                <option value="#000000">Negro (clásico)</option>
+                <option value="#2e7d32">Verde</option>
+                <option value="#1565c0">Azul</option>
+                <option value="#c62828">Rojo</option>
+            </select>
+            <select id="size">
+                <option value="128">128px</option>
+                <option value="192">192px</option>
+                <option value="256" selected>256px</option>
+                <option value="320">320px</option>
+            </select>
+        </div>
+        <button class="generate-button" onclick="generateQR()">Generar QR</button>
+        <div id="qrcode"></div>
+        <button class="download-button" onclick="downloadQR()">Descargar</button>
+        <p class="hint">Pequeño Tip: Pruebalo con la cámara del celular para ver si funciona el QR.</p>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,215 @@
+:root {
+    /* Modo Claro - Colores por defecto */
+    --primary-color: #e26d4a; /* Azul para acentos */
+    --secondary-color: #e3c850; /* Verde para gradientes */
+    --bg-color: #eeeeee; /* Gris claro de fondo */
+    --box-bg-color: #FFFFFF; /* Fondo de la caja blanca */
+    --text-color: #333333; /* Texto oscuro */
+    --shadow-color: rgba(0, 0, 0, 0.1); /* Sombra ligera */
+    --button-text-color: white; /* Color del texto del botón principal */
+    --input-border-color: #ddd;
+  }
+  
+  :root.dark-mode {
+    /* Modo Oscuro - Paleta de morados */
+    --primary-color: #6470dd; /* Morado claro para acentos */
+    --secondary-color: #ad50e3; /* Morado oscuro para gradientes */
+    --bg-color: #121212; /* Fondo casi negro */
+    --box-bg-color: #1E1E1E; /* Fondo de la caja gris oscuro */
+    --text-color: #E0E0E0; /* Texto gris claro */
+    --shadow-color: rgba(0, 0, 0, 0.3); /* Sombra más pronunciada */
+    --button-text-color: #E0E0E0; /* Color del texto del botón principal */
+    --input-border-color: #333;
+  }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    padding: 20px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    position: relative;
+  }
+  
+  /* Estilos del botón de cambio de modo */
+  .mode-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: var(--box-bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--bg-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2em;
+    position: fixed;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  }
+  
+  .mode-toggle:hover {
+    background-color: var(--primary-color);
+    color: var(--button-text-color);
+    border-color: var(--primary-color);
+  }
+  
+  .box {
+    max-width: 500px;
+    margin: 40px auto;
+    background-color: var(--box-bg-color);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    border: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  }
+  
+  .box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 45px var(--shadow-color);
+  }
+  
+  h1 {
+    font-size: 2.5em;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    animation: fadeIn 1s ease-in-out;
+    transition: color 0.3s ease;
+  }
+  
+  p {
+    font-size: 1.1em;
+    color: var(--text-color);
+    margin-bottom: 25px;
+    animation: fadeIn 1.2s ease-in-out;
+    transition: color 0.3s ease;
+  }
+  
+  input,
+  select {
+    padding: 12px;
+    margin: 10px 0;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--input-border-color);
+    background-color: var(--box-bg-color);
+    color: var(--text-color);
+    font-size: 1em;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+  }
+  
+  input:focus,
+  select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px var(--primary-color);
+    outline: none;
+  }
+  
+  /* Estilos para los botones */
+  .generate-button {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: var(--button-text-color);
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    padding: 12px;
+    margin: 10px 0;
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transform: scale(1.0);
+    animation: pulse 2s infinite;
+    transition: all 0.3s ease;
+  }
+  
+  .generate-button:hover {
+    filter: brightness(1.2);
+    transform: scale(1.03);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    animation: none;
+  }
+  
+  .download-button {
+    background-color: var(--box-bg-color);
+    color: var(--text-color);
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid var(--bg-color);
+    padding: 12px;
+    margin: 10px 0;
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transform: scale(1.0);
+    transition: all 0.3s ease;
+  }
+  
+  .download-button:hover {
+    background-color: var(--text-color);
+    color: var(--box-bg-color);
+    transform: scale(1.03);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  }
+  
+  #qrcode {
+    margin-top: 25px;
+    padding: 10px;
+    background-color: var(--box-bg-color);
+    border-radius: 10px;
+    box-shadow: inset 0 0 10px var(--shadow-color);
+    animation: slideInUp 0.8s ease-in-out;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  #qrcode img {
+    border-radius: 8px;
+    animation: fadeIn 1s ease-in-out;
+  }
+  
+  .row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  
+  .row > * {
+    flex: 1;
+    min-width: 150px;
+  }
+  
+  .hint {
+    font-size: 0.9em;
+    color: var(--text-color);
+    opacity: 0.7;
+    margin-top: 15px;
+    transition: color 0.3s ease;
+  }
+  
+  /* Animaciones */
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideInUp {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
